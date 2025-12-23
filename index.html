@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 🎄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(180deg, #a8d8f0 0%, #c5e3f0 50%, #e8f4f8 100%);
+            position: relative;
+        }
+
+        /* ===== SNOWFALL THROUGHOUT WEBSITE ===== */
+        .snowflakes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 5;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #ffffff;
+            font-size: clamp(1.2rem, 5vw, 3rem);
+            text-shadow: 0 0 15px rgba(255,255,255,1), 0 0 25px rgba(173, 216, 230, 0.8);
+            animation: fall linear infinite;
+            opacity: 1;
+            z-index: 5;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,1)) drop-shadow(0 0 10px rgba(173, 216, 230, 0.6));
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== SPLASH SCREEN ===== */
+        .splash-screen {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #a8d8f0 0%, #c5e3f0 50%, #e8f4f8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-content {
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+            z-index: 10;
+        }
+
+        .christmas-title {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-family: 'Dancing Script', cursive;
+            color: #c41e3a;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        .splash-subtitle {
+            font-size: clamp(1rem, 5vw, 1.5rem);
+            color: #2c3e50;
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+
+        .enter-btn {
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #c41e3a 0%, #a01630 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.6);
+        }
+
+        .enter-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== SNOWMAN ===== */
+        .snowman {
+            position: fixed;
+            bottom: 0;
+            z-index: 20;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .snowman-left {
+            left: 20px;
+            animation-delay: 0s;
+        }
+
+        .snowman-right {
+            right: 20px;
+            animation-delay: 0.5s;
+        }
+
+        .snowman-body {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: -15px;
+        }
+
+        .snowball {
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f8f8f8 20%, #e8e8e8 60%, #d0d0d0 100%);
+            border-radius: 50%;
+            box-shadow: 
+                inset -8px -8px 20px rgba(0,0,0,0.15),
+                inset 5px 5px 15px rgba(255,255,255,0.8),
+                0 8px 25px rgba(0,0,0,0.25),
+                0 15px 35px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .snowball::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.4) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Head - Small */
+        .snowball.head {
+            width: clamp(50px, 12vw, 80px);
+            aspect-ratio: 1 / 1;
+            margin-bottom: -30px;
+            z-index: 2;
+        }
+
+        /* Body - Large */
+        .snowball.body {
+            width: clamp(85px, 20vw, 140px);
+            aspect-ratio: 1 / 1;
+            z-index: 1;
+        }
+
+        .coal {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
+        /* Eyes */
+        .snowball.head .coal.eye:nth-child(1) {
+            top: 30%;
+            left: 25%;
+            width: 5px;
+            height: 5px;
+        }
+
+        .snowball.head .coal.eye:nth-child(2) {
+            top: 30%;
+            right: 25%;
+            width: 5px;
+            height: 5px;
+        }
+
+        /* Buttons on body */
+        .snowball.body .coal.button:nth-child(2) {
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+        }
+
+        .snowball.body .coal.button:nth-child(3) {
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+        }
+
+        .snowball.body .coal.button:nth-child(4) {
+            bottom: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+        }
+
+        .carrot {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid #ff8c00;
+            z-index: 3;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+        }
+
+        .scarf {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            height: 18%;
+            background: linear-gradient(90deg, #c41e3a 0%, #e63946 50%, #c41e3a 100%);
+            clip-path: polygon(0 0, 100% 5%, 95% 100%, 5% 100%);
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0) rotateZ(-1deg); }
+            50% { transform: translateX(10px) rotateZ(1deg); }
+        }
+
+        /* ===== GREETING POPUP ===== */
+        .greeting-popup {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 20, 40, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            padding: 20px;
+        }
+
+        .greeting-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .greeting-card {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: clamp(30px, 8vw, 60px);
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            animation: cardBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .greeting-emoji {
+            font-size: clamp(3rem, 12vw, 7rem);
+            margin-bottom: 25px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .greeting-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.8rem, 8vw, 4.5rem);
+            color: #0066cc;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            font-weight: 700;
+        }
+
+        .greeting-subtitle {
+            font-size: clamp(1.1rem, 5vw, 1.5rem);
+            color: #2c3e50;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        .greeting-btn {
+            padding: 15px 55px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #c41e3a 0%, #a01630 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(196, 30, 58, 0.4);
+        }
+
+        .greeting-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 30px rgba(196, 30, 58, 0.6);
+        }
+
+        /* ===== LETTER POPUP ===== */
+        .letter-popup {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 20, 40, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 800;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            padding: 20px;
+        }
+
+        .letter-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .letter-card {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: clamp(25px, 7vw, 50px);
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            animation: letterAppear 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .letter-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            color: #0066cc;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: 700;
+        }
+
+        .letter-content {
+            font-size: clamp(0.95rem, 4vw, 1.2rem);
+            color: #2c3e50;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .letter-emoji {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin: 12px 0;
+        }
+
+        .letter-closing {
+            margin-top: 25px;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            color: #0066cc;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            margin-top: 25px;
+            padding: 15px 45px;
+            font-size: 1.05rem;
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.4);
+        }
+
+        .close-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 30px rgba(0, 102, 204, 0.6);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes cardBounce {
+            0% { transform: scale(0) rotate(-10deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        @keyframes letterAppear {
+            0% { transform: scale(0) rotateY(90deg); opacity: 0; }
+            100% { transform: scale(1) rotateY(0); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* ===== MUSIC CONTROL ===== */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #c41e3a 0%, #a01630 100%);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 600;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .music-control:hover {
+            transform: scale(1.12);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .music-control:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== FLOATING GREETING ===== */
+        .floating-greeting {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            background: rgba(255, 255, 255, 0.15);
+            padding: clamp(30px, 5vw, 50px) clamp(40px, 8vw, 80px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .floating-greeting.show {
+            animation: glowIn 1s ease-in-out forwards;
+        }
+
+        .greeting-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 12vw, 4.5rem);
+            color: #0066cc;
+            text-shadow: 0 0 15px rgba(0, 102, 204, 0.8), 0 0 30px rgba(173, 216, 230, 0.6), 0 4px 8px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: glow 2s ease-in-out infinite;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        @keyframes glowIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 0 0 15px rgba(0, 102, 204, 0.8), 0 0 30px rgba(173, 216, 230, 0.6), 0 4px 8px rgba(0,0,0,0.2);
+                filter: brightness(1);
+            }
+            50% { 
+                text-shadow: 0 0 25px rgba(0, 102, 204, 1), 0 0 50px rgba(173, 216, 230, 0.8), 0 4px 8px rgba(0,0,0,0.2);
+                filter: brightness(1.15);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .greeting-btn {
+                padding: 13px 40px;
+                font-size: 1rem;
+            }
+
+            .close-btn {
+                padding: 13px 40px;
+                font-size: 1rem;
+            }
+
+            .music-control {
+                bottom: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .letter-card {
+                padding: clamp(20px, 5vw, 40px);
+            }
+
+            .snowman {
+                bottom: 10px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .snowman {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SNOWFALL (THROUGHOUT WEBSITE) -->
+    <div class="snowflakes" id="snowflakesContainer"></div>
+
+    <!-- FLOATING GREETING -->
+    <div class="floating-greeting" id="floatingGreeting">
+        <div class="greeting-text">Merry<br>Christmas<br>& Happy New Year</div>
+    </div>
+
+    <!-- SNOWMEN -->
+    <div class="snowman snowman-left">
+        <div class="snowman-body">
+            <!-- Head -->
+            <div class="snowball head">
+                <div class="coal eye"></div>
+                <div class="coal eye"></div>
+                <div class="carrot"></div>
+            </div>
+            <!-- Body -->
+            <div class="snowball body">
+                <div class="scarf"></div>
+                <div class="coal button"></div>
+                <div class="coal button"></div>
+                <div class="coal button"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="snowman snowman-right">
+        <div class="snowman-body">
+            <!-- Head -->
+            <div class="snowball head">
+                <div class="coal eye"></div>
+                <div class="coal eye"></div>
+                <div class="carrot"></div>
+            </div>
+            <!-- Body -->
+            <div class="snowball body">
+                <div class="scarf"></div>
+                <div class="coal button"></div>
+                <div class="coal button"></div>
+                <div class="coal button"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPLASH SCREEN -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="christmas-title">🎄</div>
+            <div class="splash-subtitle">FOR MY LOVELY ANU</div>
+            <button class="enter-btn" id="enterBtn">ENTER</button>
+        </div>
+    </div>
+
+    <!-- GREETING POPUP -->
+    <div class="greeting-popup" id="greetingPopup">
+        <div class="greeting-card">
+            <div class="greeting-emoji">🎄✨</div>
+            <div class="greeting-title">Happy Christmas ANU!</div>
+            <div class="greeting-subtitle">Wishing You Joy & Happiness</div>
+            <button class="greeting-btn" id="greetingBtn">Continue</button>
+        </div>
+    </div>
+
+    <!-- LETTER POPUP -->
+    <div class="letter-popup" id="letterPopup">
+        <div class="letter-card">
+            <div class="letter-header">Dear ANU,</div>
+            <div class="letter-content">
+                <div class="letter-emoji">❤️ 🎄 ✨</div>
+                <p style="margin-bottom: 15px;">
+                    On this  Christmas season ANU, I wanted to reach out and share warmth and joy with you Dear. 
+                </p>
+                <p style="margin-bottom: 15px;">
+                    May your days be filled with laughter, your heart with love, and your home with the magic of togetherness. May the spirit of Christmas bring blessings to you and your loved ones throughout this wonderful season.
+                </p>
+                <p style="margin-bottom: 15px;">
+                    The twinkling lights, Happiness on your face, and the warmth of family and friends remind us what truly matters. This Christmas, celebrate the beautiful moments, cherish the memories, and create new ones that will last forever.
+                </p>
+                <p>
+                    Wishing you a Merry Christmas and a Happy New Year filled with endless possibilities and beautiful surprises My Love! 🎅🎁❄️
+                </p>
+                <div class="letter-emoji">🌟 🎉 💫</div>
+            </div>
+            <div class="letter-closing">
+                With Warm Wishes,<br>
+                🎄 YOUR MAJESTY🎄
+            </div>
+            <button class="close-btn" id="closeBtn">Thank You! ❤️</button>
+        </div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- MUSIC CONTROL -->
+    <button class="music-control" id="musicControl" title="Toggle Music - Click to mute/unmute" aria-label="Toggle background music">🎵</button>
+
+    <script>
+        // ELEMENTS
+        const splashScreen = document.getElementById('splashScreen');
+        const enterBtn = document.getElementById('enterBtn');
+        const greetingPopup = document.getElementById('greetingPopup');
+        const greetingBtn = document.getElementById('greetingBtn');
+        const letterPopup = document.getElementById('letterPopup');
+        const closeBtn = document.getElementById('closeBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        const floatingGreeting = document.getElementById('floatingGreeting');
+
+        let isPlaying = false;
+
+        // CREATE SNOWFLAKES - START IMMEDIATELY
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakesContainer');
+            const snowflakeChars = ['❄', '❅', '❆', '✨', '⛄'];
+
+            function addSnowflake() {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                snowflake.style.opacity = Math.random() * 0.3 + 0.7;
+                snowflake.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                
+                container.appendChild(snowflake);
+                
+                setTimeout(() => snowflake.remove(), 16000);
+            }
+
+            setInterval(addSnowflake, 150);
+        }
+
+        // Start snowfall immediately on page load
+        createSnowflakes();
+        
+        // Keep snowfall continuous
+        setInterval(() => {
+            // Snowflakes already being created by the createSnowflakes function
+        }, 1000);
+
+        // STEP 1: ENTER BUTTON -> GREETING POPUP
+        enterBtn.addEventListener('click', () => {
+            splashScreen.classList.add('hidden');
+            greetingPopup.classList.add('show');
+            playMusic();
+        });
+
+        // STEP 2: GREETING BUTTON -> LETTER POPUP
+        greetingBtn.addEventListener('click', () => {
+            greetingPopup.classList.remove('show');
+            letterPopup.classList.add('show');
+        });
+
+        // STEP 3: CLOSE BUTTON -> FINISHED
+        closeBtn.addEventListener('click', () => {
+            letterPopup.classList.remove('show');
+            floatingGreeting.classList.add('show');
+        });
+
+        // MUSIC CONTROL
+        function playMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play().catch(err => {
+                    console.log('Autoplay prevented or playback failed:', err);
+                    isPlaying = false;
+                    updateMusicButton();
+                });
+            }
+            isPlaying = true;
+            updateMusicButton();
+        }
+
+        musicControl.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+            } else {
+                bgMusic.play().catch(err => {
+                    console.log('Playback failed:', err);
+                });
+                isPlaying = true;
+            }
+            updateMusicButton();
+        });
+
+        function updateMusicButton() {
+            musicControl.textContent = isPlaying ? '🎵' : '🔇';
+            musicControl.title = isPlaying ? 'Click to mute music' : 'Click to play music';
+            musicControl.setAttribute('aria-label', isPlaying ? 'Mute background music' : 'Play background music');
+        }
+
+        // Attempt to play music when user first interacts with the page
+        document.addEventListener('click', () => {
+            if (!isPlaying && bgMusic.paused) {
+                playMusic();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
